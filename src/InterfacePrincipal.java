@@ -3,8 +3,12 @@ import java.time.LocalDate;
 import java.util.Scanner;
 
 //Conexão com as classes entidades
-import static Metodos_FerramentasDoSistema.MetodosDoSistema.menu;
+import static Metodos_FerramentasDoSistema.MetodosDoSistema.menuBiblioteca;
 import ClasseLista.Livro;
+import ClasseLista.ReservasDisponiveis;
+import ClasseLista.ReservasEmprestimo;
+import ClasseLista.Usuario;
+
 
 public class InterfacePrincipal {
 
@@ -13,20 +17,43 @@ public class InterfacePrincipal {
         //Objetos instanciados de outras classes
         Scanner sc = new Scanner(System.in);
         Livro livroObjeto = new Livro();
+        Usuario usuarioObjeto = new Usuario();
+        ReservasEmprestimo reservaEmprestimoObjeto = new ReservasEmprestimo();
+        ReservasDisponiveis reservasDisponiveisObjeto = new ReservasDisponiveis();
 
-        //Valores de Teste
+        //Valores de Teste de livros
         LocalDate dataTeste1 = LocalDate.of(2004,11,9);
         LocalDate dataTeste2 = LocalDate.of(2025,2,18);
+        LocalDate dataTeste3 = LocalDate.of(2018,2,24);
 
         Livro teste1 = new Livro("Ladrão de Raios", "Jucelino", dataTeste1);
         Livro teste2 = new Livro("Pocoio", "larry", dataTeste2);
+        Livro teste3 = new Livro("Banana de Pijamas", "Janiele", dataTeste3);
+
+        String estadoLivro = "LIVRE";
 
         livroObjeto.setListaLivros(teste1);
         livroObjeto.setListaLivros(teste2);
-        //Teste acaba aqui
+        livroObjeto.setListaLivros(teste3);
+
+        //Teste para dizer se a lista de livros disponiveis está funcionando
+        reservasDisponiveisObjeto.setLivrosDisponiveis(new ReservasDisponiveis(estadoLivro, teste1));
+        reservasDisponiveisObjeto.setLivrosDisponiveis(new ReservasDisponiveis(estadoLivro, teste2));
+        reservasDisponiveisObjeto.setLivrosDisponiveis(new ReservasDisponiveis(estadoLivro, teste3));
+
+        //Teste livro acaba aqui
+
+        //Teste Usuario
+        Usuario usuarioTeste1 = new Usuario("Joao", "joao@gmail.com");
+        Usuario usuarioTeste2 = new Usuario("Kallebe", "kallebe@gmail.com");
+
+        usuarioObjeto.setUsuarioLista(usuarioTeste1);
+        usuarioObjeto.setUsuarioLista(usuarioTeste2);
+        //Teste usuario acaba aqui
+
 
         //Metodo que puxa o menu do sistema
-        menu(sc, livroObjeto);
+        menuBiblioteca(sc, livroObjeto, usuarioObjeto, reservasDisponiveisObjeto, reservaEmprestimoObjeto);
 
         //Parametro que fecha o Scanner impedindo vazamento de memoria
         sc.close();

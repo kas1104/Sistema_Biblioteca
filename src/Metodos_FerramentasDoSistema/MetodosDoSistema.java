@@ -2,22 +2,25 @@ package Metodos_FerramentasDoSistema;
 
 //Conexões com as demais classes entidades
 import ClasseLista.Livro;
+import ClasseLista.ReservasDisponiveis;
+import ClasseLista.ReservasEmprestimo;
+import ClasseLista.Usuario;
 import ExcecoesPersonalizadas.entity.DataInvalidaException;
-import ExcecoesPersonalizadas.entity.LivroIndisponivelExcepiton;
+import static Metodos_FerramentasDoSistema.Cadastrar_Usuario.menuUsuario;
+import static Metodos_FerramentasDoSistema.Metodos_reservaLivros.menuEmprestimos;
 
 //Bibliotecas
-import java.sql.SQLOutput;
 import java.time.LocalDate;
 import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
 import java.util.Scanner;
-import java.util.stream.Collectors;
+
+
 
 public class MetodosDoSistema {
 
     //Função que possui o menu do sistema
-    public static void menu(Scanner sc, Livro livroObjeto) throws Exception{
+    public static void menuBiblioteca(Scanner sc, Livro livroObjeto, Usuario usuarioObjeto,
+                                      ReservasDisponiveis reservasDisponiveisObjeto, ReservasEmprestimo reservasEmprestimoObjeto) {
 
      //Estrutura de repetirção que retorna ao menu sempre que houver algum erro
       do {
@@ -29,23 +32,26 @@ public class MetodosDoSistema {
               System.out.println("######################SISTEMA DE BIBLIOTECA######################");
 
               //Mensagem que pergunta ao usuario qual operação ele deseja realizar
-              System.out.println("\nQUAL OPERAÇÃO DESEJA REALIZAR:" +
+              System.out.println("QUAL OPERAÇÃO DESEJA REALIZAR:" +
                       "\n1-Cadastrar novo livro" +
                       "\n2-Listar os Livros" +
                       "\n3-Buscar Livro" +
-                      "\n4-Exibir Lista Organizada");
+                      "\n4-Exibir Lista Organizada" +
+                      "\n5-Ir ao Sistema de Usuários" +
+                      "\n6-Ir para o menu de reserva" +
+                      "\n7-Sair do Sistema");
               int decidir = sc.nextInt();
 
               //Estrutura de condição que puxa uma das funções pelo valor digitado pelo usuário
               switch(decidir){
                   case 1:
                       //Metodo que puxa a função de cadastrar um livro
-                      cadastrarLivro(sc, livroObjeto);
+                      cadastrarLivro(sc, livroObjeto, reservasDisponiveisObjeto);
                       break;
 
                       //Metodo que puxa a função de exibir os livros
                   case 2:
-                      listarLivro(sc, livroObjeto);
+                      listarLivro(livroObjeto);
                       break;
 
                       //Metodo que puxa a função de buscar um livro especifico
@@ -56,6 +62,21 @@ public class MetodosDoSistema {
                       //Metodo que puxa a função de exibir os livros em ordem alfabética
                   case 4:
                       exibirLivrosTitulo(livroObjeto);
+                      break;
+
+                      //Metodo que puxa o menu do sistema de usuario
+                  case 5:
+                      menuUsuario(sc, usuarioObjeto, livroObjeto, reservasDisponiveisObjeto, reservasEmprestimoObjeto);
+                      break;
+
+                      //Metodo que puxa a função de ir para o menu de reservas
+                  case 6:
+                      menuEmprestimos(sc, reservasDisponiveisObjeto, reservasEmprestimoObjeto, livroObjeto, usuarioObjeto);
+                      break;
+
+                      //Parametro que encerra o sistema
+                  case 7:
+                      System.exit(0);
                       break;
 
                       //Metodo default caso o usuário não digite um valor correspondente aos do menu
@@ -69,18 +90,17 @@ public class MetodosDoSistema {
           catch (Exception excecaoLivro) {
               System.out.println("Digite um valor valido!!" + excecaoLivro.getMessage());
 
-              //Parametro que limpa o buffer da memoria
+              //Parâmetro que limpa o buffer da memória
               sc.nextLine();
           }
 
           //O while é true porque ele retornará ao menu sempre que houver algum erro
       }while(true);
 
-
     }
 
     //Função que cadastrar um livro na Lista
-    public static void cadastrarLivro(Scanner sc, Livro livroObjeto) throws Exception{
+    public static void cadastrarLivro(Scanner sc, Livro livroObjeto, ReservasDisponiveis reservasDisponiveisObjeto) throws Exception{
         //Quebra de linha
         System.out.println();
 
@@ -91,6 +111,8 @@ public class MetodosDoSistema {
         sc.nextLine();
 
         for(int x = 0; x < livroObjeto.getListaLivros().size() + 1; x++) {
+            String estadoLivro = "LIVRE";
+
             //Mensagem que pergunta qual o nome do livro
             System.out.println("Digite o titulo do livro: ");
             String titulo = sc.nextLine();
@@ -119,14 +141,17 @@ public class MetodosDoSistema {
 
                 //Caso ela esteja correta ela adiciona o valor a lista
                 livroObjeto.setListaLivros(new Livro(titulo, autor, dataPublicacao));
+
+                //Metodo que adiciona o livro cadastrado a lista dos livros disponiveis
+                reservasDisponiveisObjeto.setLivrosDisponiveis(new ReservasDisponiveis(estadoLivro, livroObjeto.getListaLivros().getLast()));
+
+                //Mensagem que mostra que o cadastro foi efetuado com sucesso e mostra o livro adicionado
+                System.out.println("Livro Cadastrado com sucesso: \n" + livroObjeto.getListaLivros().getLast());
             }
             else{
                 //Caso não ela retorna uma exception e volta para o menu
                 throw new DataInvalidaException("Data Invalida!! livro ainda não lançado");
             }
-
-            //Mensagem que mostra que o cadastro foi efetuado com sucesso e mostra o livro adicionado
-            System.out.println("Livro Cadastrado com sucesso: \n" + livroObjeto.getListaLivros().getLast());
 
             //Parametro break que para e retorna ao menu
             break;
@@ -135,7 +160,7 @@ public class MetodosDoSistema {
     }
 
     //Função que lista os livros cadastrados
-    public static void listarLivro(Scanner sc, Livro livroObjeto){
+    public static void listarLivro(Livro livroObjeto){
 
         //Quebra de linha
         System.out.println();
@@ -147,6 +172,9 @@ public class MetodosDoSistema {
             for(Livro exibir : livroObjeto.getListaLivros()){
                 System.out.println(exibir);
             }
+
+        //Quebra de linha
+        System.out.println();
     }
 
     //Função que exibe os livros ordenados pelo título
@@ -155,13 +183,17 @@ public class MetodosDoSistema {
         //Quebra de Linha
         System.out.println();
 
-        //Metodo Lambda que realiza a organização da lista de forma alfabetica
+        //Titulo
+        System.out.println("----------------------LIVROS ORGANIZADOS POR ORDEM ALFABÉTICA----------------------");
+
+        //Metodo Lambda que realiza a organização da lista de forma alfabética
             Collections.sort(livroObjeto.getListaLivros(), Livro::compareTo);
 
         //Estrutura de repetição que exibe os valores dentro da lista organizada
         for(Livro exibirOrganizado : livroObjeto.getListaLivros()){
             System.out.println(exibirOrganizado);
         }
+
     }
 
     //Função que pergunta ao usuario qual livro ele deseja buscar especificamente
@@ -180,7 +212,7 @@ public class MetodosDoSistema {
         System.out.println("Deseja buscar qual livro: ");
         String nomeLivro = sc.nextLine();
 
-        //Metodo Funcional que realiza a busca por tiulo do livro que o usuario deseja achar
+        //Metodo Funcional que realiza a busca por titulo do livro que o usuário deseja achar
         livroObjeto.getListaLivros().stream()
                 //Parâmetro filter que realizar o filtro da busca do usuario
                 .filter(procurarTitulo -> procurarTitulo.getTitulo().equalsIgnoreCase(nomeLivro))

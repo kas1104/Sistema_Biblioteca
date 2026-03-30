@@ -5,13 +5,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Usuario {
-    //Atrtibutos da classe Usuario
-    private String nome;
-    private String email;
+    //Atributos da classe Usuario
+    private java.lang.String nome;
+    private java.lang.String email;
     private static List<Usuario> usuarioLista = new ArrayList<>();
 
     //Construtor do usuario
-    public Usuario(String nome, String email) {
+    public Usuario(java.lang.String nome, java.lang.String email) {
         this.nome = nome;
         this.email = email;
     }
@@ -21,38 +21,36 @@ public class Usuario {
     }
 
     //Getter e setters do Nome Usuario
-    public String getNome() {
+    public java.lang.String getNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(java.lang.String nome) {
         this.nome = nome;
     }
 
     //Getters e setter Email
-    public String getEmail() {
+    public java.lang.String getEmail() {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(java.lang.String email) {
         this.email = email;
     }
 
     //Getters e Setters da Lista Usuario
-    public static List<Usuario> getUsuarioLista() {
+    public List<Usuario> getUsuarioLista() {
         return usuarioLista;
     }
 
-    public static void setUsuarioLista(Usuario adicionarUsuario) {
+    public void setUsuarioLista(Usuario adicionarUsuario) {
         usuarioLista.add(adicionarUsuario);
     }
 
-    //Metodo ToString do usuario
+    //Método ToString do usuario
     @Override
-    public String toString() {
-        return "Usuario{" +
-                "nome='" + nome + '\'' +
-                ", email='" + email + '\'' +
-                '}';
+    public java.lang.String toString() {
+        return "nome: " + nome +
+                "|| email: " + email;
     }
 }
