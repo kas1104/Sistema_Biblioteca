@@ -1,10 +1,11 @@
 package ClasseLista;
 
 //Bibliotecas
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Usuario {
+public class Usuario implements Serializable {
     //Atributos da classe Usuario
     private java.lang.String nome;
     private java.lang.String email;

@@ -1,12 +1,13 @@
 //Bibliotecas
+import java.io.File;
 import java.time.LocalDate;
 import java.util.Scanner;
 
 //Conexão com as classes entidades
 import static Metodos_FerramentasDoSistema.MenuPrincipal.menuPrincipal;
-import static Metodos_FerramentasDoSistema.MetodosDoSistema.menuBiblioteca;
-
 import ClasseLista.*;
+import GeradorArquivosDat.LivrosDat;
+import GeradorArquivosDat.UsuarioDat;
 
 
 public class InterfacePrincipal {
@@ -51,6 +52,11 @@ public class InterfacePrincipal {
         usuarioObjeto.setUsuarioLista(usuarioTeste2);
         //Teste usuario acaba aqui
 
+        //Teste do arquivos dat para salvar os livros
+        LivrosDat.salvarLivro(livroObjeto.getListaLivros());
+
+        //Teste de arquivos dat para salvar os usuarios
+        UsuarioDat.salvarUsuarios(usuarioObjeto.getUsuarioLista());
 
         //Metodo que puxa o menu do sistema
         menuPrincipal(sc, reservasDisponiveisObjeto,reservaEmprestimoObjeto, livroObjeto, usuarioObjeto, historicoObjeto);
@@ -59,4 +65,5 @@ public class InterfacePrincipal {
         //Parametro que fecha o Scanner impedindo vazamento de memoria
         sc.close();
     }
+
 }

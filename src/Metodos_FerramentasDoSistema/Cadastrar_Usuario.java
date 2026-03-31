@@ -2,8 +2,10 @@ package Metodos_FerramentasDoSistema;
 
 //Conexões com as classes entidades
 import ClasseLista.*;
+import GeradorArquivosDat.UsuarioDat;
 
 //Bilbiotecas
+import java.io.Serializable;
 import java.util.Scanner;
 
 import static Metodos_FerramentasDoSistema.MenuPrincipal.menuPrincipal;
@@ -11,7 +13,7 @@ import static Metodos_FerramentasDoSistema.MetodosDoSistema.menuBiblioteca;
 import static Metodos_FerramentasDoSistema.Metodos_reservaLivros.menuEmprestimos;
 
 //Classe que possui as funções de adicionar um novo usuario
-public class Cadastrar_Usuario {
+public class Cadastrar_Usuario implements Serializable {
 
      //Função que exibe um menu para as ferramentas do sistema do usuario
     public static void menuUsuario(Scanner sc, Usuario usuarioObjeto, Livro livroObjeto, ReservasDisponiveis reservaDisponiveisObjeto,
@@ -98,6 +100,9 @@ public class Cadastrar_Usuario {
 
             //Metodo que adiciona o usuario a lista
             usuarioObjeto.setUsuarioLista(new Usuario(nomeUsuario, emailUsuario));
+
+            //Metodo que adiciona um novo usuario ao arquivo .dat Usuarios
+            UsuarioDat.salvarUsuarios(usuarioObjeto.getUsuarioLista());
 
             //Mensagem que afirma que o usuario foi cadastrado com sucesso
             System.out.println("O Usuário: " + usuarioObjeto.getUsuarioLista().getLast() + ", foi cadastrado com sucesso!!");

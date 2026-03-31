@@ -11,7 +11,7 @@ public class ReservasEmprestimo {
     private String estado;
     private String tituloReserva;
     private Usuario usuario;
-    private static List<ReservasEmprestimo> ListareservaEmprestado = new ArrayList<>();
+    private static List<ReservasEmprestimo> ListarLivrosEmprestado = new ArrayList<>();
 
     //Constructor que irá receber os valores do tipo Reservas
     public ReservasEmprestimo(String estado , String tituloReserva, Usuario usuario) {
@@ -45,11 +45,11 @@ public class ReservasEmprestimo {
 
     //Getter e Setter da lista
     public List<ReservasEmprestimo> getReservaEmprestado() {
-        return ListareservaEmprestado;
+        return ListarLivrosEmprestado;
     }
 
     public void setReservasEmprestado(ReservasEmprestimo reservasObjetoEmprestado) {
-        ListareservaEmprestado.add(reservasObjetoEmprestado);
+        ListarLivrosEmprestado.add(reservasObjetoEmprestado);
     }
 
     @Override

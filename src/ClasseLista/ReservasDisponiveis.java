@@ -7,7 +7,7 @@ public class ReservasDisponiveis {
     //Atributos da classe
     private String estado;
     private Livro tituloDisponivel;
-    private static final List<ReservasDisponiveis> livrosDisponiveis = new ArrayList<>();
+    private static final List<ReservasDisponiveis> ListalivrosDisponiveis = new ArrayList<>();
 
     //Construtor que recebe os valores digitados pelo usuario
     public ReservasDisponiveis(String estado, Livro tituloDisponivel) {
@@ -39,11 +39,11 @@ public class ReservasDisponiveis {
 
     //Getter e Setter da lista dos livros disponiveis
     public List<ReservasDisponiveis> getLivrosDisponiveis() {
-        return livrosDisponiveis;
+        return ListalivrosDisponiveis;
     }
 
     public void setLivrosDisponiveis(ReservasDisponiveis reservaDisponivelObjeto) {
-        livrosDisponiveis.add(reservaDisponivelObjeto);
+        ListalivrosDisponiveis.add(reservaDisponivelObjeto);
     }
 
     //Metodo ToString para exibir os valores dentro da lista

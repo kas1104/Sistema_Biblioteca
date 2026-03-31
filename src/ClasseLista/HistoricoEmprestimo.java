@@ -1,19 +1,20 @@
 package ClasseLista;
 
-import java.time.LocalDate;
+import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HistoricoEmprestimo {
+public class HistoricoEmprestimo implements Serializable {
 
     //Atributos da classe Histórico empréstimo
     private String tituloReserva;
     private Usuario usuario;
-    LocalDate dataDeEmprestimo;
+    LocalDateTime dataDeEmprestimo;
     private static List<HistoricoEmprestimo> ListaHistoricoReservas = new ArrayList<>();
 
     //Construtor que instancia os valores da lista
-    public HistoricoEmprestimo(String tituloReserva, Usuario usuario, LocalDate dataDeEmprestimo) {
+    public HistoricoEmprestimo(String tituloReserva, Usuario usuario, LocalDateTime dataDeEmprestimo) {
         this.tituloReserva = tituloReserva;
         this.usuario = usuario;
         this.dataDeEmprestimo = dataDeEmprestimo;
@@ -42,11 +43,11 @@ public class HistoricoEmprestimo {
     }
 
     //Getter e Setter data do emprestimo
-    public LocalDate getDataDeEmprestimo() {
+    public LocalDateTime getDataDeEmprestimo() {
         return dataDeEmprestimo;
     }
 
-    public void setDataDeEmprestimo(LocalDate dataDeEmprestimo) {
+    public void setDataDeEmprestimo(LocalDateTime dataDeEmprestimo) {
         this.dataDeEmprestimo = dataDeEmprestimo;
     }
 

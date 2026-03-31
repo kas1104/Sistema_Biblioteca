@@ -3,38 +3,48 @@ package Metodos_FerramentasDoSistema;
 //Conexões com as demais classes entidades
 import ClasseLista.*;
 import ExcecoesPersonalizadas.entity.DataInvalidaException;
+import GeradorArquivosDat.LivrosDat;
+
 import static Metodos_FerramentasDoSistema.Cadastrar_Usuario.menuUsuario;
 import static Metodos_FerramentasDoSistema.MenuPrincipal.menuPrincipal;
 import static Metodos_FerramentasDoSistema.Metodos_reservaLivros.menuEmprestimos;
 
 //Bibliotecas
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.Scanner;
 
 
 
-public class MetodosDoSistema {
+public class MetodosDoSistema implements Serializable {
 
     //Função que possui o menu do sistema
     public static void menuBiblioteca(Scanner sc, Livro livroObjeto, Usuario usuarioObjeto,
                                       ReservasDisponiveis reservasDisponiveisObjeto,
                                       ReservasEmprestimo reservasEmprestimoObjeto, HistoricoEmprestimo historicoObjeto) throws Exception {
 
-     //Estrutura de repetirção que retorna ao menu sempre que houver algum erro
+     //Estrutura de repetirão que retorna ao menu sempre que houver algum erro
       do {
 
               //Titulo
               System.out.println("######################SISTEMA DE BIBLIOTECA######################");
 
               //Mensagem que pergunta ao usuario qual operação ele deseja realizar
-              System.out.println("QUAL OPERAÇÃO DESEJA REALIZAR:" +
-                      "\n1-Cadastrar novo livro" +
-                      "\n2-Listar os Livros" +
-                      "\n3-Buscar Livro" +
-                      "\n4-Exibir Lista Organizada" +
-                      "\n5-Ir ao menu Principal" +
-                      "\n6-Sair do Sistema");
+              System.out.println("""
+                      QUAL OPERAÇÃO DESEJA REALIZAR:\
+                      
+                      1-Cadastrar novo livro\
+                      
+                      2-Listar os Livros\
+                      
+                      3-Buscar Livro\
+                      
+                      4-Exibir Lista Organizada\
+                      
+                      5-Ir ao menu Principal\
+                      
+                      6-Sair do Sistema""");
               int decidir = sc.nextInt();
 
               //Estrutura de condição que puxa uma das funções pelo valor digitado pelo usuário
@@ -64,12 +74,12 @@ public class MetodosDoSistema {
                       menuPrincipal(sc, reservasDisponiveisObjeto, reservasEmprestimoObjeto, livroObjeto, usuarioObjeto, historicoObjeto);
                       break;
 
-                      //Parametro que encerra o sistema
+                      //Parâmetro que encerra o sistema
                   case 6:
                       System.exit(0);
                       break;
 
-                      //Metodo default caso o usuário não digite um valor correspondente aos do menu
+                      //Metodo ‘default’ caso o usuário não digite um valor correspondente aos do menu
                   default:
                       System.out.println("Digite um valor valido!!");
                       break;
@@ -112,7 +122,7 @@ public class MetodosDoSistema {
             System.out.println("Digite o Dia de Publicação do livro: ");
             int dia = sc.nextInt();
 
-            //Variável do tipo LocalDate que organiza os valores em uma data já formatada
+            //Variável do tipo LocalDate que organiza os valores numa data já formatada
             LocalDate dataPublicacao = LocalDate.of(ano, mes, dia);
             LocalDate dataHoje = LocalDate.now();
 
@@ -123,8 +133,11 @@ public class MetodosDoSistema {
                 //Caso ela esteja correta ela adiciona o valor a lista
                 livroObjeto.setListaLivros(new Livro(titulo, autor, dataPublicacao));
 
-                //Metodo que adiciona o livro cadastrado a lista dos livros disponiveis
+                //Metodo que adiciona o livro cadastrado a lista dos livros disponíveis
                 reservasDisponiveisObjeto.setLivrosDisponiveis(new ReservasDisponiveis(estadoLivro, livroObjeto.getListaLivros().getLast()));
+
+                //Metodo que salva a lista de livros num arquivo .dat
+                LivrosDat.salvarLivro(livroObjeto.getListaLivros());
 
                 //Mensagem que mostra que o cadastro foi efetuado com sucesso e mostra o livro adicionado
                 System.out.println("Livro Cadastrado com sucesso: \n" + livroObjeto.getListaLivros().getLast());
@@ -134,7 +147,10 @@ public class MetodosDoSistema {
                 throw new DataInvalidaException("Data Invalida!! livro ainda não lançado");
             }
 
-            //Parametro break que para e retorna ao menu
+            //Quebra de linha
+            System.out.println();
+
+            //Parâmetro break que para e retorna ao menu
             break;
         }
 
@@ -175,6 +191,10 @@ public class MetodosDoSistema {
             System.out.println(exibirOrganizado);
         }
 
+
+        //Quebra de linha
+        System.out.println();
+
     }
 
     //Função que pergunta ao usuario qual livro ele deseja buscar especificamente
@@ -183,7 +203,7 @@ public class MetodosDoSistema {
         //Quebra de linha
         System.out.println();
 
-        //Parametro que limpa o buffer da memoria
+        //Parâmetro que limpa o ‘buffer’ da memória
         sc.nextLine();
 
         //Titulo
@@ -199,7 +219,7 @@ public class MetodosDoSistema {
                 .filter(procurarTitulo -> procurarTitulo.getTitulo().equalsIgnoreCase(nomeLivro))
                 //Parâmetro que retorna o primeiro elemento encontrado na lista
                 .findFirst()
-                //Parametro condicional que exibe o livro caso o encontre, caso não ele devolve um NullPointerException junto ao uma mensagem
+                //Parâmetro condicional que exibe o livro caso o encontre, caso não ele devolve um NullPointerException junto ao uma mensagem
                 .ifPresentOrElse(livroLista -> {
                     System.out.println("Livro: " + livroLista);
                 },
