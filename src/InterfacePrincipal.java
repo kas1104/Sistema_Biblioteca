@@ -3,11 +3,10 @@ import java.time.LocalDate;
 import java.util.Scanner;
 
 //Conexão com as classes entidades
+import static Metodos_FerramentasDoSistema.MenuPrincipal.menuPrincipal;
 import static Metodos_FerramentasDoSistema.MetodosDoSistema.menuBiblioteca;
-import ClasseLista.Livro;
-import ClasseLista.ReservasDisponiveis;
-import ClasseLista.ReservasEmprestimo;
-import ClasseLista.Usuario;
+
+import ClasseLista.*;
 
 
 public class InterfacePrincipal {
@@ -20,6 +19,7 @@ public class InterfacePrincipal {
         Usuario usuarioObjeto = new Usuario();
         ReservasEmprestimo reservaEmprestimoObjeto = new ReservasEmprestimo();
         ReservasDisponiveis reservasDisponiveisObjeto = new ReservasDisponiveis();
+        HistoricoEmprestimo historicoObjeto = new HistoricoEmprestimo();
 
         //Valores de Teste de livros
         LocalDate dataTeste1 = LocalDate.of(2004,11,9);
@@ -53,7 +53,8 @@ public class InterfacePrincipal {
 
 
         //Metodo que puxa o menu do sistema
-        menuBiblioteca(sc, livroObjeto, usuarioObjeto, reservasDisponiveisObjeto, reservaEmprestimoObjeto);
+        menuPrincipal(sc, reservasDisponiveisObjeto,reservaEmprestimoObjeto, livroObjeto, usuarioObjeto, historicoObjeto);
+
 
         //Parametro que fecha o Scanner impedindo vazamento de memoria
         sc.close();

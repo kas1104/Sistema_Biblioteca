@@ -1,21 +1,21 @@
 package Metodos_FerramentasDoSistema;
 
 //Conexões com as classes entidades
-import ClasseLista.Livro;
-import ClasseLista.ReservasDisponiveis;
-import ClasseLista.ReservasEmprestimo;
-import ClasseLista.Usuario;
+import ClasseLista.*;
 
 //Bilbiotecas
 import java.util.Scanner;
 
+import static Metodos_FerramentasDoSistema.MenuPrincipal.menuPrincipal;
 import static Metodos_FerramentasDoSistema.MetodosDoSistema.menuBiblioteca;
+import static Metodos_FerramentasDoSistema.Metodos_reservaLivros.menuEmprestimos;
 
 //Classe que possui as funções de adicionar um novo usuario
 public class Cadastrar_Usuario {
 
      //Função que exibe um menu para as ferramentas do sistema do usuario
-    public static void menuUsuario(Scanner sc, Usuario usuarioObjeto, Livro livroObjeto, ReservasDisponiveis reservaDisponiveisObjeto, ReservasEmprestimo reservasEmprestimoObjeto){
+    public static void menuUsuario(Scanner sc, Usuario usuarioObjeto, Livro livroObjeto, ReservasDisponiveis reservaDisponiveisObjeto,
+                                   ReservasEmprestimo reservasEmprestimoObjeto, HistoricoEmprestimo historicoObjeto) throws Exception {
 
         //Estrutura de repetição que retorna sempre a tela do sistema de usuarios
         do {
@@ -25,11 +25,12 @@ public class Cadastrar_Usuario {
 
             //Mensagem que pergunta ao usuario qual operação ele deseja realizar
             System.out.println("QUAL OPERAÇÃO DESEJA REALIZAR:" +
-                    "\n1-Cadastrar novo Usuario" +
-                    "\n2-Listar os Usuarios" +
-                    "\n3-Buscar Usuario" +
+                    "\n1-Cadastrar novo Usuário" +
+                    "\n2-Listar os Usuários" +
+                    "\n3-Buscar Usuário" +
                     "\n4-Remover Usuário da Lista" +
-                    "\n5-Retorna para o Sistema da biblioteca");
+                    "\n5-Ir para o menu Principal" +
+                    "\n6-Sair do sistema");
             int decidir = sc.nextInt();
 
             switch (decidir) {
@@ -54,9 +55,14 @@ public class Cadastrar_Usuario {
                     removerUsuario(sc, usuarioObjeto);
                     break;
 
-                //Metodo que puxa o menu do sistema da biblioteca
+                //Metodo que puxa o menu Principal
                 case 5:
-                    menuBiblioteca(sc, livroObjeto, usuarioObjeto, reservaDisponiveisObjeto, reservasEmprestimoObjeto);
+                    menuPrincipal(sc, reservaDisponiveisObjeto,reservasEmprestimoObjeto, livroObjeto, usuarioObjeto, historicoObjeto);
+                    break;
+
+                //Parâmetro que encerrar o sistema
+                case 6:
+                    System.exit(0);
                     break;
 
                 //Caso digite um valor invalido ele retornara essa mensagem

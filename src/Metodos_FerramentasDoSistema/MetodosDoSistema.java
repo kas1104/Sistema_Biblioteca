@@ -1,12 +1,10 @@
 package Metodos_FerramentasDoSistema;
 
 //Conexões com as demais classes entidades
-import ClasseLista.Livro;
-import ClasseLista.ReservasDisponiveis;
-import ClasseLista.ReservasEmprestimo;
-import ClasseLista.Usuario;
+import ClasseLista.*;
 import ExcecoesPersonalizadas.entity.DataInvalidaException;
 import static Metodos_FerramentasDoSistema.Cadastrar_Usuario.menuUsuario;
+import static Metodos_FerramentasDoSistema.MenuPrincipal.menuPrincipal;
 import static Metodos_FerramentasDoSistema.Metodos_reservaLivros.menuEmprestimos;
 
 //Bibliotecas
@@ -20,13 +18,11 @@ public class MetodosDoSistema {
 
     //Função que possui o menu do sistema
     public static void menuBiblioteca(Scanner sc, Livro livroObjeto, Usuario usuarioObjeto,
-                                      ReservasDisponiveis reservasDisponiveisObjeto, ReservasEmprestimo reservasEmprestimoObjeto) {
+                                      ReservasDisponiveis reservasDisponiveisObjeto,
+                                      ReservasEmprestimo reservasEmprestimoObjeto, HistoricoEmprestimo historicoObjeto) throws Exception {
 
      //Estrutura de repetirção que retorna ao menu sempre que houver algum erro
       do {
-
-          //Estrutura de tratamento que receberá os possiveis erros
-          try {
 
               //Titulo
               System.out.println("######################SISTEMA DE BIBLIOTECA######################");
@@ -37,9 +33,8 @@ public class MetodosDoSistema {
                       "\n2-Listar os Livros" +
                       "\n3-Buscar Livro" +
                       "\n4-Exibir Lista Organizada" +
-                      "\n5-Ir ao Sistema de Usuários" +
-                      "\n6-Ir para o menu de reserva" +
-                      "\n7-Sair do Sistema");
+                      "\n5-Ir ao menu Principal" +
+                      "\n6-Sair do Sistema");
               int decidir = sc.nextInt();
 
               //Estrutura de condição que puxa uma das funções pelo valor digitado pelo usuário
@@ -64,18 +59,13 @@ public class MetodosDoSistema {
                       exibirLivrosTitulo(livroObjeto);
                       break;
 
-                      //Metodo que puxa o menu do sistema de usuario
+                      //Metodo que puxa o menu Principal
                   case 5:
-                      menuUsuario(sc, usuarioObjeto, livroObjeto, reservasDisponiveisObjeto, reservasEmprestimoObjeto);
-                      break;
-
-                      //Metodo que puxa a função de ir para o menu de reservas
-                  case 6:
-                      menuEmprestimos(sc, reservasDisponiveisObjeto, reservasEmprestimoObjeto, livroObjeto, usuarioObjeto);
+                      menuPrincipal(sc, reservasDisponiveisObjeto, reservasEmprestimoObjeto, livroObjeto, usuarioObjeto, historicoObjeto);
                       break;
 
                       //Parametro que encerra o sistema
-                  case 7:
+                  case 6:
                       System.exit(0);
                       break;
 
@@ -84,20 +74,11 @@ public class MetodosDoSistema {
                       System.out.println("Digite um valor valido!!");
                       break;
               }
-          }
-
-          //Catch que retorna a mensagem do erro exato que ocorreu
-          catch (Exception excecaoLivro) {
-              System.out.println("Digite um valor valido!!" + excecaoLivro.getMessage());
-
-              //Parâmetro que limpa o buffer da memória
-              sc.nextLine();
-          }
 
           //O while é true porque ele retornará ao menu sempre que houver algum erro
       }while(true);
+}
 
-    }
 
     //Função que cadastrar um livro na Lista
     public static void cadastrarLivro(Scanner sc, Livro livroObjeto, ReservasDisponiveis reservasDisponiveisObjeto) throws Exception{

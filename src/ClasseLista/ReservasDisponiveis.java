@@ -46,8 +46,9 @@ public class ReservasDisponiveis {
         livrosDisponiveis.add(reservaDisponivelObjeto);
     }
 
+    //Metodo ToString para exibir os valores dentro da lista
     @Override
     public String toString() {
-        return  "Titulo: " + tituloDisponivel + " {" + estado + "}";
+        return  tituloDisponivel + " {" + estado + "}";
     }
 }
